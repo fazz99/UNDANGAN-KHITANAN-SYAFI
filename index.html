@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Digital - Muhammad Syafi Abdulhaq</title>
+<meta name="description" content="Walimatul Khitan Muhammad Syafi Abdulhaq • 27-28 Desember 2026 • Kutawis, Bukateja, Purbalingga">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Undangan Digital">
+<meta property="og:title" content="Undangan Walimatul Khitan - Muhammad Syafi Abdulhaq">
+<meta property="og:description" content="27-28 Desember 2026 • Kediaman Bpk. Agung &amp; Ibu Ratna, Desa Kutawis, Purbalingga">
+<meta property="og:url" content="https://fazz99.github.io/UNDANGAN-KHITANAN-SYAFI/">
+<meta property="og:image" content="https://fazz99.github.io/UNDANGAN-KHITANAN-SYAFI/cover.png">
+<meta property="og:image:secure_url" content="https://fazz99.github.io/UNDANGAN-KHITANAN-SYAFI/cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Cover Undangan Walimatul Khitan Muhammad Syafi Abdulhaq">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Undangan Walimatul Khitan - Muhammad Syafi Abdulhaq">
+<meta name="twitter:description" content="27-28 Desember 2026 • Desa Kutawis, Bukateja, Purbalingga">
+<meta name="twitter:image" content="https://fazz99.github.io/UNDANGAN-KHITANAN-SYAFI/cover.png">
 
 <style>
 
@@ -28,11 +44,12 @@
 body {
   background: var(--bg);
   color: var(--gold-soft);
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 16px;
+  overflow-x: hidden;
 }
 
 /* =================================================
@@ -44,12 +61,27 @@ body {
   width: min(
     480px,
     calc(100vw - 32px),
-    calc((100vh - 32px) * 0.75)
+    calc((100dvh - 32px) * 0.75)
   );
   aspect-ratio: 3 / 4;
   container-type: size;
   overflow: hidden;
   touch-action: pan-y;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    min-height: 100dvh;
+    align-items: stretch;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    aspect-ratio: auto;
+  }
 }
 
 .bg-1 {
@@ -907,7 +939,7 @@ body {
 
     <div class="nav-btn">
       <div class="orbit-system">
-        <button class="btn" type="button" onclick="bukaUndangan()">klik / usaap layar untuk membuka</button>
+        <button class="btn" type="button" onclick="bukaUndangan()">klik / usap layar untuk membuka</button>
         <span class="orbit orbit-1"></span>
         <span class="orbit orbit-2"></span>
         <span class="orbit orbit-3"></span>
@@ -1059,9 +1091,24 @@ body {
 const TOTAL_HALAMAN = 3;
 let halamanAktif = 1;
 
+let musikSudahJalan = false;
+
+function putarMusikSekali() {
+  const musik = document.getElementById("musikUndangan");
+  if (!musik) return;
+  if (!musikSudahJalan || musik.paused) {
+    musik.play().then(() => {
+      musikSudahJalan = true;
+    }).catch(() => {});
+  }
+}
+
 function keHalaman(nomor) {
   if (nomor < 1 || nomor > TOTAL_HALAMAN) return;
   halamanAktif = nomor;
+  if (nomor >= 2) {
+    putarMusikSekali();
+  }
 
   document.querySelectorAll(".halaman").forEach(hal => {
     hal.classList.remove("aktif", "geser-aktif");
@@ -1085,10 +1132,7 @@ function keHalaman(nomor) {
 }
 
 function bukaUndangan() {
-  const musik = document.getElementById("musikUndangan");
-  if (musik) {
-    musik.play().catch(() => {});
-  }
+  putarMusikSekali();
   keHalaman(2);
 }
 
@@ -1111,6 +1155,7 @@ function bukaUndangan() {
     aktifHal = document.getElementById("hal-" + halamanAktif);
     if (!aktifHal) return;
 
+    putarMusikSekali();
     startX = e.clientX;
     startY = e.clientY;
     deltaX = 0;

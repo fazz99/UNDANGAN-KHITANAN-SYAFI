@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Digital - Muhammad Syafi Abdulhaq</title>
+
+<style>
+
+/* =================================================
+   PENGATURAN UMUM
+   ================================================= */
+
+:root {
+  --bg: #111111;
+  --card: #1a1a1a;
+  --gold: #d4af37;
+  --gold-soft: #f4e4c1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Georgia, serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--gold-soft);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+/* =================================================
+   KERANGKA UTAMA (Rasio 3:4)
+   ================================================= */
+
+.container {
+  position: relative;
+  width: min(
+    480px,
+    calc(100vw - 32px),
+    calc((100vh - 32px) * 0.75)
+  );
+  aspect-ratio: 3 / 4;
+  container-type: size;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.bg-1 {
+  background: url("cover.png") center / 100% 100% no-repeat;
+}
+
+.bg-2,
+.bg-3 {
+  background:
+    linear-gradient(rgba(17, 17, 17, 0.35), rgba(17, 17, 17, 0.45)),
+    url("bg2.jpeg") center / 100% 100% no-repeat;
+}
+
+/* =================================================
+   SISTEM HALAMAN & TOMBOL UMUM
+   ================================================= */
+
+.halaman {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+.halaman.aktif {
+  display: block;
+  animation: muncul 0.38s ease;
+}
+
+.halaman.geser-aktif {
+  transition: none;
+}
+
+.indikator {
+  position: absolute;
+  z-index: 10;
+  font-size: 2cqh;
+  color: var(--gold);
+  letter-spacing: 0.3cqw;
+}
+
+.nav-btn {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2cqw;
+  flex-wrap: wrap;
+  z-index: 10;
+}
+
+.btn {
+  padding: 1cqh 3cqw;
+  background: var(--gold);
+  color: #111;
+  border: none;
+  border-radius: 999px;
+  font-size: 2.2cqh;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-kembali {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+
+/* =================================================
+   HALAMAN 1 - COVER
+   ================================================= */
+
+#hal-1 .indikator {
+  left: 50%;
+  top: 11%;
+  transform: translateX(-50%);
+}
+
+#hal-1 .cover-label {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, 5.47cqh);
+  width: 90%;
+  text-align: center;
+  font-size: 2.5cqh;
+  color: #4a391e;
+  letter-spacing: 0.31cqw;
+}
+
+#hal-1 .cover-nama {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, 6.25cqh);
+  width: 90%;
+  text-align: center;
+  font-size: 4cqh;
+  font-weight: bold;
+  letter-spacing: 0.2cqw;
+  background: linear-gradient(
+    110deg,
+    #8c681b 10%,
+    #d4af37 30%,
+    #fff9d6 50%,
+    #f4d77c 70%,
+    #a77b20 90%
+  );
+  background-size: 220% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: kilauNama 7s linear infinite;
+}
+
+#hal-1 .cover-ortu {
+  position: absolute;
+  left: 50%;
+  top: 52.5%;
+  transform: translate(-50%, 9.84cqh);
+  width: 90%;
+  text-align: center;
+  font-size: 2.5cqh;
+  font-style: italic;
+  color: #f4dfad;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#hal-1 .cover-tanggal {
+  position: absolute;
+  left: 50%;
+  top: 58.5%;
+  transform: translate(-50%, 14.06cqh);
+  width: 90%;
+  text-align: center;
+  font-size: 3.5cqh;
+  color: #f4dfad;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#hal-1 .nav-btn {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+#hal-1 .indikator,
+#hal-1 .cover-label,
+#hal-1 .cover-nama,
+#hal-1 .cover-ortu,
+#hal-1 .cover-tanggal {
+  z-index: 2;
+}
+
+/* Gunungan Wayang */
+#hal-1 .animasi-gunungan {
+  position: absolute;
+  display: block;
+  width: 18%;
+  height: auto;
+  left: 50%;
+  top: 18%;
+  transform-origin: 50% 100%;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+  animation: gerakGunungan 4s ease-in-out infinite;
+}
+
+/* Sistem Orbit Tombol */
+#hal-1 .orbit-system {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+#hal-1 .orbit-system .btn {
+  position: relative;
+  z-index: 5;
+}
+
+#hal-1 .orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(255, 215, 100, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: planetMengorbit linear infinite;
+}
+
+#hal-1 .orbit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff4b0;
+  box-shadow: 0 0 7px #ffd700, 0 0 15px #ffb700;
+}
+
+#hal-1 .orbit-1 { width: 145%; height: 190%; animation-duration: 3s; }
+#hal-1 .orbit-2 { width: 165%; height: 230%; animation-duration: 5s; animation-direction: reverse; }
+#hal-1 .orbit-2::after { width: 7px; height: 7px; background: #ffffff; }
+#hal-1 .orbit-3 { width: 185%; height: 270%; animation-duration: 7s; }
+#hal-1 .orbit-3::after { width: 6px; height: 6px; background: #ffbd55; }
+
+/* =================================================
+   HALAMAN 2
+   ================================================= */
+
+#hal-2 .indikator {
+  top: 8%;
+  left: 75%;
+  transform: translateX(-50%);
+}
+
+#hal-2 .foto-hal2 {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  width: 35cqw;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 20%;
+  z-index: 3;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.35) 84%, transparent 100%);
+}
+
+#hal-2 .frame-kosong-hal2 {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  transform: translateX(-50%);
+  width: 33cqw;
+  aspect-ratio: 3 / 4;
+  background: transparent;
+  border: 1.5px solid rgba(212, 175, 55, 0.9);
+  outline: 1px solid rgba(255, 244, 189, 0.4);
+  outline-offset: 0.8cqw;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#hal-2 .manuk-stage {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  transform: translateX(-50%);
+  width: 82cqw;
+  aspect-ratio: 3966 / 1334;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+#hal-2 .manuk-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 110, 0.25));
+  will-change: transform, filter;
+}
+
+#hal-2 .manuk-tengah {
+  clip-path: inset(0 36% 0 36%);
+}
+
+#hal-2 .manuk-kiri {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: 42% 62%;
+  animation: kepakKiri 2.6s ease-in-out infinite;
+}
+
+#hal-2 .manuk-kanan {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 58% 62%;
+  animation: kepakKanan 2.6s ease-in-out infinite;
+}
+
+#hal-2 .percikan {
+  position: absolute;
+  bottom: 28%;
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0%, #ffd54f 45%, transparent 75%);
+  box-shadow: 0 0 8px #ffd700, 0 0 16px rgba(255, 195, 50, 0.8);
+  opacity: 0;
+  animation: naikPercikan 2.6s ease-out infinite;
+}
+
+#hal-2 .p1 { left: 18%; animation-delay: 0.4s; }
+#hal-2 .p2 { left: 26%; animation-delay: 1.1s; width: 0.8cqw; height: 0.8cqw; }
+#hal-2 .p3 { left: 33%; animation-delay: 1.7s; }
+#hal-2 .p4 { left: 67%; animation-delay: 0.6s; }
+#hal-2 .p5 { left: 74%; animation-delay: 1.3s; width: 0.8cqw; height: 0.8cqw; }
+#hal-2 .p6 { left: 82%; animation-delay: 1.9s; }
+
+/* Teks Auto-Scroll Bawah ke Atas */
+#hal-2 .scroll-hal2 {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  bottom: 10.5%;
+  transform: translateX(-50%);
+  width: 86cqw;
+  overflow: hidden;
+  z-index: 6;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 1.2cqw;
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 10, 7, 0.15) 0%,
+    rgba(12, 10, 7, 0.56) 20%,
+    rgba(12, 10, 7, 0.62) 80%,
+    rgba(12, 10, 7, 0.15) 100%
+  );
+  backdrop-filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+#hal-2 .scroll-hal2:active { cursor: grabbing; }
+#hal-2 .scroll-track { display: flex; flex-direction: column; will-change: transform; }
+
+#hal-2 .scroll-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35cqh;
+  padding: 1.6cqh 2.8cqw 30cqh;
+  text-align: center;
+  font-size: 3cqh;
+  line-height: 1.5;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92);
+}
+
+#hal-2 .scroll-group p { max-width: 96%; text-wrap: pretty; }
+
+#hal-2 .scroll-group .teks-salam,
+#hal-2 .scroll-group .teks-penutup {
+  font-style: italic;
+  color: #ffe28a;
+  font-weight: bold;
+  font-size: 2.5cqh;
+  letter-spacing: 0.06cqw;
+}
+
+#hal-2 .scroll-group .teks-penutup {
+  margin-top: 0.4cqh;
+  padding-top: 0.8cqh;
+  border-top: 1px dashed rgba(212, 175, 55, 0.35);
+  width: 78%;
+}
+
+#hal-2 .scroll-group .jadwal-tiga-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  align-items: center;
+  gap: 1.5cqw;
+  width: 96%;
+  padding: 0.95cqh 1.8cqw;
+  border-radius: 0.8cqw;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+#hal-2 .scroll-group .kol-jadwal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25cqh;
+  text-align: center;
+}
+
+#hal-2 .scroll-group .kol-khitan,
+#hal-2 .scroll-group .kol-tasyakuran {
+  align-self: stretch;
+  justify-content: flex-start;
+  padding-top: 0.35cqh;
+}
+
+#hal-2 .scroll-group .kol-tanggal {
+  border-left: 1px dashed rgba(212, 175, 55, 0.35);
+  border-right: 1px dashed rgba(212, 175, 55, 0.35);
+  padding: 0 1cqw;
+}
+
+#hal-2 .scroll-group .judul-kol { color: var(--gold); font-size: 2cqh; letter-spacing: 0.08cqw; text-transform: uppercase; }
+#hal-2 .scroll-group .waktu-kol { font-size: 1.48cqh; color: #faeed2; line-height: 1.3; }
+#hal-2 .scroll-group .hari-kol { font-size: 2cqh; color: var(--gold-soft); }
+#hal-2 .scroll-group .tgl-angka { font-size: 4cqh; font-weight: bold; color: #ffe28a; line-height: 1.1; letter-spacing: 0.05cqw; }
+#hal-2 .scroll-group .bulan-kol { font-size: 2cqh; font-weight: bold; color: var(--gold); letter-spacing: 0.08cqw; text-transform: uppercase; }
+
+#hal-2 .scroll-group .walimah-box,
+#hal-2 .scroll-group .lokasi-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55cqh;
+  width: 96%;
+  padding: 0.9cqh 1.8cqw;
+  border-radius: 0.8cqw;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  text-align: center;
+}
+
+#hal-2 .scroll-group .judul-walimah,
+#hal-2 .scroll-group .judul-lokasi { color: var(--gold); font-size: 2cqh; letter-spacing: 0.14cqw; text-transform: uppercase; }
+
+#hal-2 .scroll-group .walimah-tiga-kolom {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1fr;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  gap: 1.2cqw;
+}
+
+#hal-2 .scroll-group .walimah-tiga-kolom .kol-hari { font-size: 2cqh; color: var(--gold-soft); }
+#hal-2 .scroll-group .walimah-tiga-kolom .kol-tgl {
+  font-size: 4cqh;
+  font-weight: bold;
+  color: #ffe28a;
+  line-height: 1.1;
+  letter-spacing: 0.05cqw;
+  border-left: 1px dashed rgba(212, 175, 55, 0.35);
+  border-right: 1px dashed rgba(212, 175, 55, 0.35);
+  padding: 0 0.8cqw;
+}
+#hal-2 .scroll-group .walimah-tiga-kolom .kol-bulan { font-size: 2cqh; font-weight: bold; color: var(--gold); letter-spacing: 0.08cqw; text-transform: uppercase; }
+#hal-2 .scroll-group .nama-tempat { font-size: 3cqh; font-weight: bold; color: #ffe28a; }
+#hal-2 .scroll-group .alamat-tempat { font-size: 2cqh; line-height: 1.4; color: #faeed2; }
+#hal-2 .scroll-group .teks-harapan { margin-top: 0.4cqh; color: var(--gold-soft); }
+#hal-2 .scroll-group .teks-doa { font-style: italic; color: #fff4bd; padding: 0.2cqh 1cqw; }
+#hal-2 .scroll-group .teks-terimakasih { color: #f6d57a; font-size: 3cqh; letter-spacing: 0.04cqw; }
+
+#hal-2 .nav-btn {
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+}
+
+/* =================================================
+   HALAMAN 3 - KONTROL TATA LETAK BEBAS + BINTANG
+   ================================================= */
+
+#hal-3 {
+  --h3-judul-top: 11%;
+  --h3-judul-left: 50%;
+  --h3-judul-width: 88cqw;
+  --h3-judul-size: 1.9cqh;
+
+  --h3-arab-top: 15.5%;
+  --h3-arab-left: 50%;
+  --h3-arab-width: 88cqw;
+  --h3-arab-size: 2.75cqh;
+
+  --h3-arti-top: 28%;
+  --h3-arti-left: 50%;
+  --h3-arti-width: 88cqw;
+  --h3-arti-size: 1.85cqh;
+
+  --h3-sumber-top: 41%;
+  --h3-sumber-left: 50%;
+  --h3-sumber-width: 80cqw;
+  --h3-sumber-size: 1.55cqh;
+
+  --h3-garis1-top: 45%;
+  --h3-garis1-left: 50%;
+  --h3-garis1-width: 48%;
+
+  --h3-garis2-top: 68.5%;
+  --h3-garis2-left: 50%;
+  --h3-garis2-width: 48%;
+
+  --h3-maps-label-top: 48.5%;
+  --h3-maps-label-left: 50%;
+  --h3-maps-label-width: 86cqw;
+  --h3-maps-label-size: 2cqh;
+
+  --h3-maps-icon-top: 52.5%;
+  --h3-maps-icon-left: 50%;
+  --h3-maps-icon-size: 4.3cqh;
+
+  --h3-maps-btn-top: 59.5%;
+  --h3-maps-btn-left: 50%;
+  --h3-maps-btn-size: 1.95cqh;
+
+  --h3-vendor-label-top: 71.5%;
+  --h3-vendor-label-left: 50%;
+  --h3-vendor-label-size: 1.45cqh;
+
+  --h3-logo-top: 75.5%;
+  --h3-logo-left: 50%;
+  --h3-logo-max-h: 7.5cqh;
+  --h3-logo-max-w: 54%;
+}
+
+#hal-3 .indikator {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#hal-3 .bintang-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#hal-3 .bintang {
+  position: absolute;
+  top: -8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffe885 50%, transparent 78%);
+  box-shadow: 0 0 8px rgba(255, 224, 115, 0.9);
+  opacity: 0;
+  animation: jatuhBintang linear infinite;
+}
+
+#hal-3 .h3-item {
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 5;
+  text-align: center;
+}
+
+#hal-3 .hadis-judul {
+  top: var(--h3-judul-top);
+  left: var(--h3-judul-left);
+  width: var(--h3-judul-width);
+  font-size: var(--h3-judul-size);
+  color: var(--gold);
+  letter-spacing: 0.16cqw;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+#hal-3 .hadis-arab {
+  top: var(--h3-arab-top);
+  left: var(--h3-arab-left);
+  width: var(--h3-arab-width);
+  direction: rtl;
+  font-size: var(--h3-arab-size);
+  line-height: 1.65;
+  color: #ffe89e;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+#hal-3 .hadis-arti {
+  top: var(--h3-arti-top);
+  left: var(--h3-arti-left);
+  width: var(--h3-arti-width);
+  font-size: var(--h3-arti-size);
+  line-height: 1.48;
+  font-style: italic;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+}
+
+#hal-3 .hadis-sumber {
+  top: var(--h3-sumber-top);
+  left: var(--h3-sumber-left);
+  width: var(--h3-sumber-width);
+  font-size: var(--h3-sumber-size);
+  color: #e6c66a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+#hal-3 .garis-hal3 {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
+}
+
+#hal-3 .garis-1 {
+  top: var(--h3-garis1-top);
+  left: var(--h3-garis1-left);
+  width: var(--h3-garis1-width);
+}
+
+#hal-3 .garis-2 {
+  top: var(--h3-garis2-top);
+  left: var(--h3-garis2-left);
+  width: var(--h3-garis2-width);
+}
+
+#hal-3 .maps-alamat {
+  top: var(--h3-maps-label-top);
+  left: var(--h3-maps-label-left);
+  width: var(--h3-maps-label-width);
+  font-size: var(--h3-maps-label-size);
+  line-height: 1.4;
+  color: #faeed2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+}
+
+#hal-3 .maps-icon {
+  top: var(--h3-maps-icon-top);
+  left: var(--h3-maps-icon-left);
+  width: var(--h3-maps-icon-size);
+  height: var(--h3-maps-icon-size);
+  color: #ffe28a;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+  animation: denyutMap 2.4s ease-in-out infinite;
+}
+
+#hal-3 .btn-maps {
+  top: var(--h3-maps-btn-top);
+  left: var(--h3-maps-btn-left);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.05cqh 4cqw;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3d678, #c79c26);
+  color: #14110b;
+  font-size: var(--h3-maps-btn-size);
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+#hal-3 .vendor-label {
+  top: var(--h3-vendor-label-top);
+  left: var(--h3-vendor-label-left);
+  font-size: var(--h3-vendor-label-size);
+  letter-spacing: 0.14cqw;
+  text-transform: uppercase;
+  color: #d9be72;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+#hal-3 .logo-percetakan {
+  top: var(--h3-logo-top);
+  left: var(--h3-logo-left);
+  max-height: var(--h3-logo-max-h);
+  max-width: var(--h3-logo-max-w);
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  cursor: zoom-in;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.85));
+  animation: goyangLogo 3.6s ease-in-out infinite;
+}
+
+#hal-3 .logo-percetakan:hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) scale(1.06);
+}
+
+#hal-3 .nav-btn {
+  left: 50%;
+  bottom: 4.5%;
+  transform: translateX(-50%);
+}
+
+/* =================================================
+   MODAL / LIGHTBOX LOGO BESAR
+   ================================================= */
+
+.modal-logo {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.modal-logo.aktif {
+  display: flex;
+  animation: muncul 0.25s ease;
+}
+
+.modal-logo-box {
+  position: relative;
+  max-width: min(90vw, 520px);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-logo-box img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+}
+
+.modal-logo-tutup {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: #141414;
+  color: var(--gold);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-logo-caption {
+  font-size: 14px;
+  color: var(--gold-soft);
+  letter-spacing: 0.08em;
+}
+
+/* =================================================
+   KEYFRAMES ANIMASI
+   ================================================= */
+
+@keyframes muncul {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kilauNama {
+  to { background-position: 220% center; }
+}
+
+@keyframes gerakGunungan {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) rotate(4deg); }
+  75% { transform: translateX(-50%) rotate(-4deg); }
+}
+
+@keyframes planetMengorbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes kepakKiri {
+  0%, 100% {
+    transform: translateY(0.4cqh) rotate(0deg);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 110, 0.2));
+  }
+  50% {
+    transform: translateY(-1.3cqh) rotate(3.2deg);
+    filter: drop-shadow(0 4px 14px rgba(255, 235, 155, 0.65));
+  }
+}
+
+@keyframes kepakKanan {
+  0%, 100% {
+    transform: translateY(0.4cqh) rotate(0deg);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 110, 0.2));
+  }
+  50% {
+    transform: translateY(-1.3cqh) rotate(-3.2deg);
+    filter: drop-shadow(0 4px 14px rgba(255, 235, 155, 0.65));
+  }
+}
+
+@keyframes naikPercikan {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(-8cqh) translateX(0.8cqw) scale(1.2); opacity: 0; }
+}
+
+@keyframes jatuhBintang {
+  0% {
+    transform: translate3d(0, -4cqh, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% { opacity: 0.95; }
+  80% { opacity: 0.75; }
+  100% {
+    transform: translate3d(var(--drift, 2.5cqw), 108cqh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes denyutMap {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-0.6cqh); }
+}
+
+@keyframes goyangLogo {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: translateX(-50%) rotate(-3.8deg) translateY(-0.35cqh);
+  }
+  50% {
+    transform: translateX(-50%) rotate(0deg) translateY(0.25cqh);
+  }
+  75% {
+    transform: translateX(-50%) rotate(3.8deg) translateY(-0.35cqh);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="container bg-1" id="wadah-utama">
+
+  <!-- HALAMAN 1 -->
+  <section class="halaman aktif" id="hal-1">
+    <img src="gunungan.png" class="animasi-gunungan" alt="Gunungan Wayang">
+    <div class="indikator">HAL 1 / 3</div>
+    <p class="cover-label">WALIMATUL KHITAN</p>
+    <p class="cover-nama">MUHAMMAD SYAFI ABDULHAQ</p>
+    <p class="cover-ortu">Putra dari Agung Kusuma Wardana &amp; Ratna Rosdiana</p>
+    <p class="cover-tanggal">27-28 Desember 2026</p>
+
+    <div class="nav-btn">
+      <div class="orbit-system">
+        <button class="btn" type="button" onclick="bukaUndangan()">klik / usaap layar untuk membuka</button>
+        <span class="orbit orbit-1"></span>
+        <span class="orbit orbit-2"></span>
+        <span class="orbit orbit-3"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2 -->
+  <section class="halaman" id="hal-2">
+    <div class="indikator">HAL 2 / 3</div>
+
+    <img src="sf.png" alt="Foto Muhammad Syafi Abdulhaq" class="foto-hal2">
+    <div class="frame-kosong-hal2"></div>
+
+    <div class="manuk-stage" aria-hidden="true">
+      <img src="manuk.png" alt="" class="manuk-layer manuk-tengah">
+      <img src="manuk.png" alt="" class="manuk-layer manuk-kiri">
+      <img src="manuk.png" alt="" class="manuk-layer manuk-kanan">
+      <span class="percikan p1"></span>
+      <span class="percikan p2"></span>
+      <span class="percikan p3"></span>
+      <span class="percikan p4"></span>
+      <span class="percikan p5"></span>
+      <span class="percikan p6"></span>
+    </div>
+
+    <div class="scroll-hal2" id="scrollHal2">
+      <div class="scroll-track" id="scrollTrackHal2">
+        <div class="scroll-group" id="scrollGroupHal2">
+          <p class="teks-salam">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+          <p>
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengharap kehadiran serta doa restu Bapak/Ibu/Saudara/i pada acara Walimatul Khitan putra kami yang Insya Allah dilaksanakan pada:
+          </p>
+
+          <div class="jadwal-tiga-kolom">
+            <div class="kol-jadwal kol-khitan">
+              <strong class="judul-kol">Khitan</strong>
+              <span class="waktu-kol">Waktu : 14.00 WIB</span>
+            </div>
+
+            <div class="kol-jadwal kol-tanggal">
+              <span class="hari-kol">Senin</span>
+              <span class="tgl-angka">28</span>
+              <span class="bulan-kol">Desember</span>
+            </div>
+
+            <div class="kol-jadwal kol-tasyakuran">
+              <strong class="judul-kol">Tasyakuran</strong>
+              <span class="waktu-kol">Waktu : 19.00 WIB</span>
+            </div>
+          </div>
+
+          <div class="walimah-box">
+            <strong class="judul-walimah">Walimah</strong>
+            <div class="walimah-tiga-kolom">
+              <span class="kol-hari">Minggu–Senin</span>
+              <span class="kol-tgl">27–28</span>
+              <span class="kol-bulan">Desember</span>
+            </div>
+          </div>
+
+          <div class="lokasi-box">
+            <strong class="judul-lokasi">Tempat</strong>
+            <p class="nama-tempat">Kediaman Bpk. Agung &amp; Ibu Ratna</p>
+            <p class="alamat-tempat">
+              Jl. Wungu RT 03 / RW 02, Desa Kutawis,<br>
+              Kec. Bukateja, Kab. Purbalingga
+            </p>
+          </div>
+
+          <p class="teks-harapan">
+            Kami berharap kehadiran serta doa restu Bapak/Ibu/Saudara/i dapat menambah keberkahan dan kebahagiaan pada acara syukuran putra kami.
+          </p>
+          <p class="teks-doa">
+            Semoga menjadi anak yang saleh, berbakti kepada kedua orang tua, taat beragama, serta bermanfaat bagi nusa, bangsa, dan sesama. Aamiin ya Rabb al-’Alamin.
+          </p>
+          <p class="teks-terimakasih">
+            Terima kasih atas perhatian, kehadiran, dan doa restu Bapak/Ibu/Saudara/i.
+          </p>
+          <p class="teks-penutup">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-btn">
+      <button class="btn btn-kembali" type="button" onclick="keHalaman(1)">Kembali</button>
+      <button class="btn" type="button" onclick="keHalaman(3)">Halaman Selanjutnya</button>
+    </div>
+  </section>
+
+  <!-- HALAMAN 3 -->
+  <section class="halaman" id="hal-3">
+    <div class="indikator">HAL 3 / 3</div>
+    <div class="bintang-stage" id="bintangHal3" aria-hidden="true"></div>
+
+    <div class="h3-item hadis-judul">Doa Khitan</div>
+    <p class="h3-item hadis-arab">
+      اَللَّهُمَّ فَطَهِّرْهُ مِنَ الذُّنُوْبِ، وَزِدْ فِيْ عُمْرِهِ وَادْفَعِ اْلآفَاتِ عَنْ بَدَنِهِ وَاْلأَوْجَاعِ عَنْ جِسْمِهِ، وَزِدْهُ مِنَ اْلغِنَى وَادْفَعْ عَنْهُ اْلفَقْرَ فَإِنَّكَ تَعْلَمُ وَلَا نَعْلَمُ
+    </p>
+    <p class="h3-item hadis-arti">
+      "Ya Allah, sucikanlah ia dari dosa-dosa, panjangkanlah umurnya, jauhkanlah segala marabahaya/penyakit dari badannya serta rasa sakit dari tubuhnya. Tambahkanlah kepadanya kekayaan (kecukupan) dan jauhkanlah darinya kefakiran, karena sesungguhnya Engkau Maha Mengetahui sedangkan kami tidak mengetahui."
+    </p>
+    <div class="h3-item hadis-sumber">--------------------</div>
+
+    <div class="h3-item garis-hal3 garis-1" aria-hidden="true"></div>
+
+    <p class="h3-item maps-alamat">Lokasi Hajatan</p>
+    <svg class="h3-item maps-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+    </svg>
+    <a
+      class="h3-item btn-maps"
+      href="https://maps.app.goo.gl/G12fqp4xBjxEqUS87"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Buka Google Maps
+    </a>
+
+    <div class="h3-item garis-hal3 garis-2" aria-hidden="true"></div>
+
+    <span class="h3-item vendor-label">Didukung oleh</span>
+    <img
+      src="1.png"
+      alt="Logo Percetakan"
+      class="h3-item logo-percetakan"
+      onclick="bukaModalLogo(this.src, this.alt)"
+      title="Klik untuk memperbesar logo"
+    >
+
+    <div class="nav-btn">
+      <button class="btn btn-kembali" type="button" onclick="keHalaman(2)">Kembali</button>
+      <button class="btn" type="button" onclick="keHalaman(1)">Kembali ke Cover</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL LOGO BESAR -->
+<div class="modal-logo" id="modalLogo" onclick="tutupModalLogo(event)">
+  <div class="modal-logo-box">
+    <button class="modal-logo-tutup" type="button" onclick="tutupModalLogo()" aria-label="Tutup">&times;</button>
+    <img id="modalLogoImg" src="" alt="Logo Percetakan Besar">
+    <span class="modal-logo-caption" id="modalLogoCaption">Logo Percetakan</span>
+  </div>
+</div>
+
+<script>
+const TOTAL_HALAMAN = 3;
+let halamanAktif = 1;
+
+function keHalaman(nomor) {
+  if (nomor < 1 || nomor > TOTAL_HALAMAN) return;
+  halamanAktif = nomor;
+
+  document.querySelectorAll(".halaman").forEach(hal => {
+    hal.classList.remove("aktif", "geser-aktif");
+    hal.style.transform = "";
+    hal.style.opacity = "";
+  });
+
+  const target = document.getElementById("hal-" + nomor);
+  if (!target) return;
+  target.classList.add("aktif");
+
+  const wadah = document.getElementById("wadah-utama");
+  wadah.classList.remove("bg-1", "bg-2", "bg-3");
+  wadah.classList.add("bg-" + nomor);
+
+  if (nomor === 2) {
+    setTimeout(initScrollHal2, 60);
+  } else if (nomor === 3) {
+    initBintangHal3();
+  }
+}
+
+function bukaUndangan() {
+  const musik = document.getElementById("musikUndangan");
+  if (musik) {
+    musik.play().catch(() => {});
+  }
+  keHalaman(2);
+}
+
+/* Geser / usap antar halaman */
+(function initSwipeHalaman() {
+  const wadah = document.getElementById("wadah-utama");
+  if (!wadah) return;
+
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let tracking = false;
+  let isHorizontal = false;
+  let aktifHal = null;
+
+  wadah.addEventListener("pointerdown", e => {
+    if (e.target.closest("#scrollHal2")) return;
+    if (e.target.closest("button, a, .logo-percetakan")) return;
+
+    aktifHal = document.getElementById("hal-" + halamanAktif);
+    if (!aktifHal) return;
+
+    startX = e.clientX;
+    startY = e.clientY;
+    deltaX = 0;
+    tracking = true;
+    isHorizontal = false;
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!tracking || !aktifHal) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!isHorizontal) {
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;
+      if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+        isHorizontal = true;
+        aktifHal.classList.add("geser-aktif");
+      } else {
+        tracking = false;
+        return;
+      }
+    }
+
+    deltaX = dx;
+    const diUjungKiri = halamanAktif === 1 && deltaX > 0;
+    const diUjungKanan = halamanAktif === TOTAL_HALAMAN && deltaX < 0;
+    const tarikan = (diUjungKiri || diUjungKanan) ? deltaX * 0.25 : deltaX;
+
+    aktifHal.style.transform = `translate3d(${tarikan}px, 0, 0)`;
+    aktifHal.style.opacity = String(Math.max(0.55, 1 - Math.abs(tarikan) / (wadah.clientWidth || 300)));
+  });
+
+  const selesaiSwipe = () => {
+    if (!tracking || !aktifHal) return;
+    tracking = false;
+
+    const ambang = Math.min(80, (wadah.clientWidth || 300) * 0.22);
+    aktifHal.classList.remove("geser-aktif");
+    aktifHal.style.transform = "";
+    aktifHal.style.opacity = "";
+
+    if (isHorizontal) {
+      if (deltaX <= -ambang && halamanAktif < TOTAL_HALAMAN) {
+        keHalaman(halamanAktif + 1);
+      } else if (deltaX >= ambang && halamanAktif > 1) {
+        keHalaman(halamanAktif - 1);
+      }
+    }
+
+    isHorizontal = false;
+    deltaX = 0;
+    aktifHal = null;
+  };
+
+  window.addEventListener("pointerup", selesaiSwipe);
+  window.addEventListener("pointercancel", selesaiSwipe);
+})();
+
+/* Bintang berjatuhan di Halaman 3 */
+function initBintangHal3() {
+  const stage = document.getElementById("bintangHal3");
+  if (!stage || stage.dataset.ready === "1") return;
+
+  const jumlah = 26;
+  for (let i = 0; i < jumlah; i++) {
+    const bintang = document.createElement("span");
+    bintang.className = "bintang";
+    const ukuran = (0.45 + Math.random() * 0.95).toFixed(2);
+    bintang.style.width = ukuran + "cqw";
+    bintang.style.height = ukuran + "cqw";
+    bintang.style.left = (Math.random() * 100).toFixed(2) + "%";
+    bintang.style.animationDuration = (4.5 + Math.random() * 5.5).toFixed(2) + "s";
+    bintang.style.animationDelay = (-Math.random() * 8).toFixed(2) + "s";
+    bintang.style.setProperty("--drift", ((Math.random() - 0.5) * 8).toFixed(2) + "cqw");
+    stage.appendChild(bintang);
+  }
+  stage.dataset.ready = "1";
+}
+
+/* Modal logo besar saat diklik */
+function bukaModalLogo(src, alt) {
+  const modal = document.getElementById("modalLogo");
+  const img = document.getElementById("modalLogoImg");
+  const caption = document.getElementById("modalLogoCaption");
+  if (!modal || !img) return;
+  img.src = src;
+  img.alt = alt || "Logo Percetakan";
+  if (caption) caption.textContent = alt || "Logo Percetakan";
+  modal.classList.add("aktif");
+}
+
+function tutupModalLogo(e) {
+  const modal = document.getElementById("modalLogo");
+  if (!modal) return;
+  if (!e || e.target === modal || e.target.closest(".modal-logo-tutup")) {
+    modal.classList.remove("aktif");
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("modalLogo");
+    if (modal) modal.classList.remove("aktif");
+  }
+});
+
+const scrollHal2 = {
+  box: null,
+  track: null,
+  group: null,
+  y: 0,
+  groupHeight: 0,
+  boxHeight: 0,
+  speed: 24,
+  velocity: 0,
+  dragging: false,
+  lastY: 0,
+  lastTime: 0,
+  ready: false
+};
+
+function setupScrollHal2Once() {
+  if (scrollHal2.ready) return;
+  const box = document.getElementById("scrollHal2");
+  const track = document.getElementById("scrollTrackHal2");
+  const group = document.getElementById("scrollGroupHal2");
+  if (!box || !track || !group) return;
+
+  const clone = group.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.setAttribute("aria-hidden", "true");
+  track.appendChild(clone);
+
+  scrollHal2.box = box;
+  scrollHal2.track = track;
+  scrollHal2.group = group;
+  scrollHal2.ready = true;
+
+  box.addEventListener("pointerdown", e => {
+    scrollHal2.dragging = true;
+    scrollHal2.lastY = e.clientY;
+    scrollHal2.velocity = 0;
+  });
+
+  window.addEventListener("pointermove", e => {
+    if (!scrollHal2.dragging) return;
+    const dy = e.clientY - scrollHal2.lastY;
+    scrollHal2.lastY = e.clientY;
+    scrollHal2.y += dy;
+    scrollHal2.velocity = dy * 20;
+    wrapScrollHal2();
+    renderScrollHal2();
+  });
+
+  const endDrag = () => {
+    scrollHal2.dragging = false;
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+}
+
+function initScrollHal2() {
+  setupScrollHal2Once();
+  if (!scrollHal2.ready) return;
+
+  scrollHal2.boxHeight = scrollHal2.box.clientHeight || 1;
+  scrollHal2.groupHeight = scrollHal2.group.offsetHeight || 1;
+  scrollHal2.y = scrollHal2.boxHeight * 0.7;
+  scrollHal2.velocity = 0;
+  scrollHal2.lastTime = performance.now();
+  renderScrollHal2();
+}
+
+function wrapScrollHal2() {
+  const h = scrollHal2.groupHeight;
+  if (!h) return;
+  while (scrollHal2.y <= -h) scrollHal2.y += h;
+  while (scrollHal2.y > scrollHal2.boxHeight) scrollHal2.y -= h;
+}
+
+function renderScrollHal2() {
+  if (!scrollHal2.track) return;
+  scrollHal2.track.style.transform = `translate3d(0, ${scrollHal2.y}px, 0)`;
+}
+
+function tickScrollHal2(now) {
+  const hal2 = document.getElementById("hal-2");
+  if (hal2 && hal2.classList.contains("aktif") && scrollHal2.ready) {
+    if (!scrollHal2.groupHeight || scrollHal2.groupHeight < 20) {
+      initScrollHal2();
+    }
+    const dt = Math.min((now - scrollHal2.lastTime) / 1000, 0.05);
+    scrollHal2.lastTime = now;
+
+    if (!scrollHal2.dragging) {
+      if (Math.abs(scrollHal2.velocity) > 1) {
+        scrollHal2.y += scrollHal2.velocity * dt;
+        scrollHal2.velocity *= Math.pow(0.08, dt);
+      } else {
+        scrollHal2.velocity = 0;
+        scrollHal2.y -= scrollHal2.speed * dt;
+      }
+      wrapScrollHal2();
+      renderScrollHal2();
+    }
+  } else {
+    scrollHal2.lastTime = now;
+  }
+
+  requestAnimationFrame(tickScrollHal2);
+}
+
+requestAnimationFrame(tickScrollHal2);
+</script>
+
+<audio id="musikUndangan" loop preload="auto">
+  <source src="tq.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
